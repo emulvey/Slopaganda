@@ -1,0 +1,19 @@
+{
+  "name": "slopaganda-atelier",
+  "version": "2.0.0",
+  "description": "Passpartout-style freeform painting Slopaganda game where you pretend to be a broken AI image generator for a corrupt regime.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "test:all": "node --test tests/*.test.js && npm --prefix flashesque test"
+  },
+  "keywords": [
+    "game",
+    "painting",
+    "satire",
+    "passpartout",
+    "modular-art"
+  ],
+  "license": "MIT"
+}

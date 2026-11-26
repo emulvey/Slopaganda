@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SLOPAGANDA // Manual AI Image Generator</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- TOP CONSOLE HUD -->
+    <header class="hud-bar">
+      <div class="brand-cluster">
+        <div class="brand-mark">AI</div>
+        <div>
+          <h1 class="brand-title">SLOPAGANDA</h1>
+          <div id="nation-sub" class="brand-sub">SLOPCORP MANUAL INFERENCE POD</div>
+        </div>
+      </div>
+
+      <div class="meters-cluster">
+        <div class="meter-box meter-money" title="Earn enough money to replace the fried H10000 GPU server!">
+          <div class="meter-head">
+            <span class="meter-label">SERVER FUND</span>
+            <span id="hud-money-val" class="meter-value">$500 / $8,500</span>
+          </div>
+          <div class="meter-track"><div id="hud-money-bar" class="meter-fill fill-money"></div></div>
+        </div>
+
+        <div class="meter-box meter-favor" title="Keep Leadership happy! Drop to 0 and the Ministry raids SlopCorp.">
+          <div class="meter-head">
+            <span class="meter-label">REGIME FAVOR</span>
+            <span id="hud-favor-val" class="meter-value">65 / 100</span>
+          </div>
+          <div class="meter-track"><div id="hud-favor-bar" class="meter-fill fill-favor"></div></div>
+        </div>
+
+        <div class="meter-box meter-suspicion" title="Deliver fast & accurate slop! Hit 100% and clients realize you are human.">
+          <div class="meter-head">
+            <span class="meter-label">HUMAN SUSPICION</span>
+            <span id="hud-suspicion-val" class="meter-value">10%</span>
+          </div>
+          <div class="meter-track"><div id="hud-suspicion-bar" class="meter-fill fill-suspicion"></div></div>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-archive" class="btn btn-ghost" type="button">Archive (0)</button>
+        <button id="btn-sound" class="btn btn-ghost" type="button" title="Toggle Sound Effects">SFX: ON</button>
+        <button id="btn-new-run" class="btn btn-outline" type="button">New Run</button>
+      </div>
+    </header>
+
+    <!-- MAIN 3-COLUMN WORKSPACE -->
+    <main class="workspace-grid">
+      <!-- LEFT: PEOPLE'S LEDGER -->
+      <aside class="panel ledger-panel">
+        <div class="panel-header">
+          <div>
+            <h2>People's Ledger</h2>
+            <p class="panel-hint">Click any figure to drop into scene</p>
+          </div>
+          <span id="seed-chip" class="seed-chip">SEED</span>
+        </div>
+
+        <div id="ledger-filters" class="filter-pills">
+          <button class="pill active" data-faction="all" type="button">All</button>
+          <button class="pill" data-faction="regime" type="button">Regime</button>
+          <button class="pill" data-faction="opposition" type="button">Opposition</button>
+          <button class="pill" data-faction="foreign" type="button">Foreign</button>
+          <button class="pill" data-faction="media" type="button">Media</button>
+        </div>
+
+        <div id="ledger-list" class="ledger-list"></div>
+      </aside>
+
+      <!-- CENTER: PROMPT TICKET + SLOP STUDIO CANVAS -->
+      <section class="panel studio-panel">
+        <div id="prompt-ticket" class="prompt-ticket">
+          <div class="ticket-top">
+            <div class="ticket-client">
+              <span id="req-badge" class="badge badge-regime">OFFICIAL REGIME</span>
+              <strong id="req-client">Ministry of Optics</strong>
+              <span id="req-handle" class="ticket-handle">@ministry_optics</span>
+            </div>
+            <div class="ticket-meta">
+              <span id="req-order" class="order-tag">PROMPT #1</span>
+              <span id="req-payout" class="payout-tag">+$900</span>
+            </div>
+          </div>
+
+          <p id="req-prompt" class="ticket-prompt">Initializing neural queue...</p>
+
+          <div class="sla-row">
+            <span class="sla-label">GPU LATENCY SLA</span>
+            <div class="sla-track"><div id="sla-bar" class="sla-fill"></div></div>
+            <span id="sla-time" class="sla-time">55s</span>
+          </div>
+        </div>
+
+        <div class="canvas-stage-wrap">
+          <div id="canvas-stage" class="canvas-stage"></div>
+          <div id="diffusion-overlay" class="diffusion-overlay hidden">
+            <div class="diffusion-box">
+              <div class="diffusion-spinner"></div>
+              <div class="diffusion-text">DENOISING LATENT SLOP... 98%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SELECTED ITEM CONTROLS -->
+        <div id="inspector-bar" class="inspector-bar">
+          <span class="inspector-empty">Tip: Click a person in the People's Ledger or a Prop on the right, then drag to position!</span>
+        </div>
+
+        <!-- PRIMARY ACTIONS -->
+        <div class="studio-footer">
+          <button id="btn-clear" class="btn btn-ghost" type="button">Clear Canvas</button>
+          <div class="studio-footer-right">
+            <button id="btn-block" class="btn btn-warn" type="button" title="Flash fake Content Safety Policy error to refuse risky Opposition prompts">
+              Safety Block
+            </button>
+            <button id="btn-deliver" class="btn btn-primary" type="button">
+              Render &amp; Deliver
+            </button>
+          </div>
+        </div>
+
+        <!-- CEO SLACK ALERT TICKER -->
+        <div class="ceo-ticker">
+          <span class="ceo-dot"></span>
+          <span id="ceo-message" class="ceo-text">CEO CHAD (Slack): "Don't let anyone know our GPU cluster is fried!"</span>
+        </div>
+      </section>
+
+      <!-- RIGHT: MODULAR ART ASSET PALETTE -->
+      <aside class="panel palette-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Slop Parts</h2>
+            <p class="panel-hint">Modular Cartoon Art Pack</p>
+          </div>
+        </div>
+
+        <div id="palette-tabs" class="palette-tabs">
+          <button class="ptab active" data-tab="backgrounds" type="button">Backdrops</button>
+          <button class="ptab" data-tab="poses" type="button">Poses</button>
+          <button class="ptab" data-tab="props" type="button">Props</button>
+          <button class="ptab" data-tab="filters" type="button">Filters</button>
+          <button class="ptab" data-tab="stamps" type="button">Banners</button>
+        </div>
+
+        <div id="palette-grid" class="palette-grid"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- MODAL ROOT -->
+  <div id="modal-root" class="modal-backdrop hidden"></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

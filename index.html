@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SLOPAGANDA ATELIER // Freeform Manual AI Painter</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- TOP CONSOLE HUD -->
+    <header class="hud-bar">
+      <div class="brand-cluster">
+        <div class="brand-mark">🎨</div>
+        <div>
+          <h1 class="brand-title">SLOPAGANDA <span class="brand-edition">ATELIER</span></h1>
+          <div id="nation-sub" class="brand-sub">SLOPCORP MANUAL PAINT POD</div>
+        </div>
+      </div>
+
+      <div class="meters-cluster">
+        <div class="meter-box meter-money" title="Earn enough money to replace the fried H10000 GPU server!">
+          <div class="meter-head">
+            <span class="meter-label">SERVER FUND</span>
+            <span id="hud-money-val" class="meter-value">$500 / $8,500</span>
+          </div>
+          <div class="meter-track"><div id="hud-money-bar" class="meter-fill fill-money"></div></div>
+        </div>
+
+        <div class="meter-box meter-favor" title="Keep Leadership happy! Drop to 0 and the Ministry raids SlopCorp.">
+          <div class="meter-head">
+            <span class="meter-label">REGIME FAVOR</span>
+            <span id="hud-favor-val" class="meter-value">65 / 100</span>
+          </div>
+          <div class="meter-track"><div id="hud-favor-bar" class="meter-fill fill-favor"></div></div>
+        </div>
+
+        <div class="meter-box meter-suspicion" title="Paint well & reasonably fast! Hit 100% and clients realize you are human.">
+          <div class="meter-head">
+            <span class="meter-label">HUMAN SUSPICION</span>
+            <span id="hud-suspicion-val" class="meter-value">10%</span>
+          </div>
+          <div class="meter-track"><div id="hud-suspicion-bar" class="meter-fill fill-suspicion"></div></div>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-archive" class="btn btn-ghost" type="button">Gallery (0)</button>
+        <button id="btn-sound" class="btn btn-ghost" type="button" title="Toggle Sound Effects">SFX: ON</button>
+        <a class="btn btn-ghost" href="/flashesque/" title="Switch to the banked Flashesque stamp-compositor edition">Flashesque</a>
+        <button id="btn-new-run" class="btn btn-outline" type="button">New Run</button>
+      </div>
+    </header>
+
+    <!-- MAIN 3-COLUMN ATELIER WORKSPACE -->
+    <main class="workspace-grid">
+      <!-- LEFT: PEOPLE'S LEDGER -->
+      <aside class="panel ledger-panel">
+        <div class="panel-header">
+          <div>
+            <h2>People's Ledger</h2>
+            <p class="panel-hint">Click card to pin reference • click dots to grab paint</p>
+          </div>
+          <span id="seed-chip" class="seed-chip">SEED</span>
+        </div>
+
+        <div id="ledger-filters" class="filter-pills">
+          <button class="pill active" data-faction="all" type="button">All</button>
+          <button class="pill" data-faction="regime" type="button">Regime</button>
+          <button class="pill" data-faction="opposition" type="button">Opposition</button>
+          <button class="pill" data-faction="foreign" type="button">Foreign</button>
+          <button class="pill" data-faction="media" type="button">Media</button>
+        </div>
+
+        <div id="ledger-list" class="ledger-list"></div>
+      </aside>
+
+      <!-- CENTER: COMMISSION PROMPT + PASSPARTOUT PAINTING EASEL -->
+      <section class="panel studio-panel">
+        <div id="prompt-ticket" class="prompt-ticket">
+          <div class="ticket-top">
+            <div class="ticket-client">
+              <span id="req-badge" class="badge badge-regime">OFFICIAL REGIME</span>
+              <strong id="req-client">Ministry of Optics</strong>
+              <span id="req-handle" class="ticket-handle">@ministry_optics</span>
+            </div>
+            <div class="ticket-meta">
+              <span id="req-order" class="order-tag">COMMISSION #1</span>
+              <span id="req-payout" class="payout-tag">+$950</span>
+            </div>
+          </div>
+
+          <p id="req-prompt" class="ticket-prompt">Preparing easel and mixing paints...</p>
+
+          <div class="sla-row">
+            <span id="sla-tier" class="sla-label">⚡ HYPER-GPU BONUS (+25%)</span>
+            <div class="sla-track"><div id="sla-bar" class="sla-fill"></div></div>
+            <span id="sla-time" class="sla-time" title="No timeout! Paint as long as you like — faster renders earn a Speed Bonus.">0:00</span>
+          </div>
+        </div>
+
+        <!-- BRUSH TOOLBAR -->
+        <div class="paint-toolbar">
+          <div id="tool-buttons" class="tool-group">
+            <button class="tool-btn active" data-tool="round" type="button" title="Round Acrylic Brush (B)">Brush</button>
+            <button class="tool-btn" data-tool="flat" type="button" title="Chisel Poster Brush (F)">Flat</button>
+            <button class="tool-btn" data-tool="spray" type="button" title="Airbrush Spray (S)">Spray</button>
+            <button class="tool-btn" data-tool="ink" type="button" title="Comic Ink Pen (P)">Ink</button>
+            <button class="tool-btn" data-tool="bucket" type="button" title="Flood Fill Bucket (G)">Fill</button>
+            <button class="tool-btn" data-tool="eyedropper" type="button" title="Eyedropper Color Picker (I)">Pick</button>
+            <button class="tool-btn" data-tool="eraser" type="button" title="Eraser (E)">Erase</button>
+          </div>
+
+          <div class="tool-group size-group">
+            <div id="active-color-chip" class="active-color-chip" title="Active Brush Color"></div>
+            <label class="slider-label" title="Brush Size ([ / ])">
+              <span>Size</span>
+              <input id="brush-size" type="range" min="3" max="58" value="16" />
+              <span id="brush-size-val" class="mono-sm">16</span>
+            </label>
+            <label class="slider-label" title="Brush Opacity">
+              <span>Flow</span>
+              <input id="brush-opacity" type="range" min="20" max="100" value="100" />
+            </label>
+          </div>
+
+          <div class="tool-group">
+            <button id="btn-undo" class="btn btn-ghost btn-sm" type="button" title="Undo (Ctrl+Z)">↶ Undo</button>
+            <button id="btn-redo" class="btn btn-ghost btn-sm" type="button" title="Redo (Ctrl+Y)">↷ Redo</button>
+            <button id="btn-clear" class="btn btn-ghost btn-sm" type="button" title="Wipe Canvas Clean">Clear</button>
+          </div>
+        </div>
+
+        <!-- WOOD-FRAMED EASEL CANVAS -->
+        <div class="easel-frame">
+          <div id="canvas-wrap" class="canvas-stage-wrap">
+            <canvas id="paint-canvas" width="640" height="440"></canvas>
+            <div id="ghost-overlay" class="ghost-overlay hidden"></div>
+            <div id="brush-cursor" class="brush-cursor hidden"></div>
+            <div id="diffusion-overlay" class="diffusion-overlay hidden">
+              <div class="diffusion-box">
+                <div class="diffusion-spinner"></div>
+                <div class="diffusion-text">APPLYING FAKE AI WATERMARK... 99%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRIMARY DELIVERY ACTIONS -->
+        <div class="studio-footer">
+          <div id="canvas-stats" class="canvas-stats">0 strokes • No timeout — take your time or rush for Speed Bonus!</div>
+          <div class="studio-footer-right">
+            <button id="btn-block" class="btn btn-warn" type="button" title="Flash fake Content Safety Policy error to refuse risky Opposition prompts">
+              Safety Block
+            </button>
+            <button id="btn-deliver" class="btn btn-primary" type="button">
+              Render &amp; Deliver
+            </button>
+          </div>
+        </div>
+
+        <!-- CEO SLACK ALERT TICKER -->
+        <div class="ceo-ticker">
+          <span class="ceo-dot"></span>
+          <span id="ceo-message" class="ceo-text">CEO CHAD (Slack): "Grab a brush! Nobody can tell it isn't a real neural net!"</span>
+        </div>
+      </section>
+
+      <!-- RIGHT: PINNED REFERENCE CLIP + ARTIST PALETTE -->
+      <aside class="panel palette-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Easel Palette</h2>
+            <p class="panel-hint">Reference Pin &amp; Acrylic Tubes</p>
+          </div>
+        </div>
+
+        <!-- PINNED CHARACTER REFERENCE -->
+        <div id="ref-card" class="ref-card">
+          <div class="ref-empty">Click any character in the People's Ledger to pin their portrait &amp; colors here!</div>
+        </div>
+
+        <!-- PROMPT COLOR BRIEF CHEAT-SHEET -->
+        <div id="brief-hints" class="brief-hints"></div>
+
+        <!-- CURATED PROPAGANDA PAINT SWATCHES -->
+        <div class="swatch-section">
+          <div class="swatch-head">
+            <span>Studio Acrylics</span>
+            <label class="custom-picker-label">
+              Custom
+              <input id="custom-color-input" type="color" value="#dc2626" />
+            </label>
+          </div>
+          <div id="studio-swatches" class="studio-swatches"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- MODAL ROOT -->
+  <div id="modal-root" class="modal-backdrop hidden"></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

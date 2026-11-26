@@ -1,0 +1,17 @@
+{
+  "name": "slopaganda",
+  "version": "1.0.0",
+  "description": "Pretend to be a broken AI image generator producing slopaganda for a corrupt regime while trying to earn enough money to replace your fried GPU server.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "game",
+    "satire",
+    "svg",
+    "modular-art"
+  ],
+  "license": "MIT"
+}
