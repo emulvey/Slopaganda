@@ -58,7 +58,7 @@ export class PaintModalsView {
         </ul>
 
         <div class="modal-actions">
-          <a class="btn btn-ghost" href="/flashesque/">Play Flashesque Edition</a>
+          <a class="btn btn-ghost" href="flashesque/">Play Flashesque Edition</a>
           <button id="modal-reroll" class="btn btn-outline" type="button">Reroll Nation &amp; Cast</button>
           <button id="modal-start" class="btn btn-primary" type="button">Grab Your Brush →</button>
         </div>
