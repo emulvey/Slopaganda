@@ -159,7 +159,7 @@ export class PaintGameState {
     } else if (result.favorDelta <= -14) {
       this.ceoAlert = 'CEO CHAD (Slack): "Whoa, the Palace HATED that painting! Paint something dazzlingly pro-regime next!"';
     } else if (result.accuracy >= 80) {
-      this.ceoAlert = `CEO CHAD (Slack): "Grade ${result.grade}! Pure Passpartout-level propaganda! Only $${Math.max(0, this.serverGoal - this.money).toLocaleString()} left to replace the server!"`;
+      this.ceoAlert = `CEO CHAD (Slack): "Grade ${result.grade}! Pure museum-grade propaganda! Only $${Math.max(0, this.serverGoal - this.money).toLocaleString()} left to replace the server!"`;
     } else {
       this.ceoAlert = `CEO CHAD (Slack): "Tip: Click a character's color swatches in the People's Ledger to nail their exact skin, hair, and outfit tones!"`;
     }

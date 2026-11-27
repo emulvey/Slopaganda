@@ -10,7 +10,7 @@ function formatTime(sec) {
 
 /**
  * Modals View for Slopaganda Atelier:
- * Launch Briefing, Passpartout Critic Delivery Report, Gold-Framed Gallery Wall, and Win/Loss Epilogue.
+ * Launch Briefing, Art Critic Delivery Report, Gold-Framed Gallery Wall, and Win/Loss Epilogue.
  */
 export class PaintModalsView {
   constructor({ rootEl, registry = defaultArtRegistry }) {
@@ -51,10 +51,10 @@ export class PaintModalsView {
         </div>
 
         <ul class="rules-list">
-          <li><strong>Freeform Passpartout Painting:</strong> Paint with acrylic brushes, flat chisel strokes, airbrush spray, comic ink, and flood fill!</li>
-          <li><strong>Nail the Likeness:</strong> Click any politician in the <strong>People's Ledger</strong> to pin their portrait &amp; grab their exact Skin/Hair/Outfit colors (or toggle a faint Trace Ghost!).</li>
-          <li><strong>Relaxed, No-Timeout Timer:</strong> Take all the time you want to paint a masterpiece—it <em>never</em> times out! Finishing faster simply awards a juicy <strong>GPU Speed Bonus</strong>.</li>
-          <li><strong>Beware Opposition Commissions:</strong> Underground clients pay <strong>DOUBLE</strong> to smear the Regime—take the dirty cash at the cost of Regime Favor, hit <strong>Safety Block</strong>, or hijack it into a golden Supreme Leader tribute!</li>
+          <li><strong>Paint the Prompt:</strong> Use the brushes, ink, spray, and fill tools to capture the requested subject, setting, and details.</li>
+          <li><strong>Match the Cast:</strong> Click anyone in the <strong>People's Ledger</strong> to pin their portrait, sample their colors, or toggle a tracing guide.</li>
+          <li><strong>Speed &amp; Suspicion:</strong> Faster deliveries earn a <strong>GPU Speed Bonus</strong> and help sell the AI illusion—take longer for finer work, just don't let <strong>Human Suspicion</strong> hit 100%.</li>
+          <li><strong>Play Politics:</strong> Opposition commissions pay double to smear the Regime. Take the cash at the cost of <strong>Regime Favor</strong>, refuse them with <strong>Safety Block</strong>, or turn them into a Supreme Leader tribute.</li>
         </ul>
 
         <div class="modal-actions">

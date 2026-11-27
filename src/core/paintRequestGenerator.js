@@ -2,7 +2,7 @@ import { getCharacterSignatureColors } from './paintingAnalyzer.js';
 import { defaultArtRegistry } from '../art/registry.js';
 
 /**
- * Generates Passpartout-style Freeform Painting Slopaganda Commissions.
+ * Generates Freeform Painting Slopaganda Commissions.
  * Each prompt specifies:
  *   - Subject(s) from the randomized People's Ledger
  *   - Scene setting & expected backdrop colors/mood

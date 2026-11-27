@@ -99,7 +99,7 @@ const painter = new PaintCanvasController({
     syncToolButtons();
   },
   onStatsChange: ({ strokeCount }) => {
-    els.canvasStats.textContent = `${strokeCount} stroke${strokeCount === 1 ? '' : 's'} • No timeout — take your time or rush for Speed Bonus!`;
+    els.canvasStats.textContent = `${strokeCount} stroke${strokeCount === 1 ? '' : 's'} • Deliver when ready`;
   },
 });
 
@@ -303,7 +303,7 @@ function updateLatencyDisplay(sec) {
 
   const multPct = Math.round((lat.payoutMultiplier - 1) * 100);
   const bonusTxt = multPct > 0 ? `+${multPct}% Pay` : multPct === 0 ? 'Full Pay' : `${multPct}% Latency`;
-  els.slaTier.textContent = `${lat.tier.toUpperCase()} (${bonusTxt} • No Timeout)`;
+  els.slaTier.textContent = `${lat.tier.toUpperCase()} (${bonusTxt})`;
 }
 
 function startRelaxedTimer() {

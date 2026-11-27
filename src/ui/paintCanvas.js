@@ -2,7 +2,7 @@ import { CANVAS_PAPER_HEX, hexToRgb } from '../core/paintingAnalyzer.js';
 import { sound } from '../core/audio.js';
 
 /**
- * Passpartout-inspired Freeform Painting Canvas Engine
+ * Freeform Painting Canvas Engine
  * Supports smooth round acrylic brush, angled flat chisel brush, spray airbrush,
  * comic ink pen, scanline flood fill, eyedropper, eraser, 30-step undo/redo,
  * and live brush cursor preview.
@@ -284,7 +284,7 @@ export class PaintCanvasController {
     const ctx = this.ctx;
     ctx.save();
     ctx.translate(x, y);
-    ctx.rotate(-0.55); // Passpartout angled chisel brush feel!
+    ctx.rotate(-0.55); // Angled chisel brush feel!
     ctx.fillStyle = color;
     const w = Math.max(6, this.size * 1.15);
     const h = Math.max(3, this.size * 0.34);

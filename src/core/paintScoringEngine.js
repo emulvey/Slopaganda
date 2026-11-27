@@ -56,7 +56,7 @@ export function evaluateLatency(elapsedSeconds, parSeconds = 90) {
 /**
  * Evaluates a freeform painting using perceptually gated pixel analysis,
  * spatial area coverage, composition structure, generous latency scoring,
- * Passpartout-style critic reviews, and Regime Optics.
+ * playful art critic reviews, and Regime Optics.
  */
 export function evaluatePaintingDelivery({
   request,
@@ -341,7 +341,7 @@ export function evaluatePaintingDelivery({
     opticalNotes.push('Commenters wrote: "Why does this AI art look like a hasty MS Paint doodle on white paper?" (+8% Suspicion)');
   }
 
-  // Passpartout-style playful critic reviews!
+  // Playful art critic reviews!
   if (grade === 'S') {
     criticQuotes.push('"Breathtaking impasto! Clearly rendered by a $50 million neural cluster and definitely not a frantic intern!"');
   } else if (grade === 'A') {
